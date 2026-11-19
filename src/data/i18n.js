@@ -54,11 +54,20 @@ export const translations = {
     projectIncidenceDesc: "Sistema helpdesk full-stack para gestión, seguimiento y resolución de incidencias informáticas en tiempo real.",
     projectProveedoresDesc: "Aplicación empresarial para la gestión integral de proveedores y pedidos construida con Symfony 7 y arquitectura modular.",
     projectDungeonDesc: "Videojuego RPG de mazmorras con combate por turnos, sistema de inventario y arquitectura orientada a objetos (POO).",
+    projectShoppingDesc: "Aplicación Android colaborativa para crear listas de compra, organizar productos por categorías y sincronizar cambios en tiempo real.",
+    projectFitnessDesc: "Aplicación móvil para gestionar el perfil físico, registrar mediciones y consultar objetivos de entrenamiento e IMC.",
+    projectBmiDesc: "Aplicación Android compacta para calcular el índice de masa corporal con controles adaptados a una interfaz móvil clara y accesible.",
+    filterProjectsAll: "Todos",
+    filterProjectsPhp: "PHP",
+    filterProjectsWeb: "Web",
+    filterProjectsJava: "Java",
+    filterProjectsKotlin: "Kotlin",
+    filterProjectsAndroid: "Android",
     projectCodeBtn: "Código en GitHub",
 
     // Sección Experiencia y Formación
     expTitle: "Experiencia y Formación",
-    expRubiconDate: "2024 - 2025",
+    expRubiconDate: "2026/06",
     expRubiconRole: "Desarrollo de aplicaciones y soluciones empresariales",
     expRubicon1: "Desarrollo y mantenimiento de aplicaciones de gestión utilizando Velneo",
     expRubicon2: "Implementación de lógica de negocio, funciones y triggers en el backend",
@@ -81,7 +90,6 @@ export const translations = {
     contactTitle: "Hablemos",
     contactSubtitle: "¿Tienes una propuesta laboral, proyecto o vacante de formación dual? Escríbeme y charlamos.",
     contactEmail: "Enviar un correo",
-    copyright: "Todos los derechos reservados."
   },
 
   ca: {
@@ -132,11 +140,20 @@ export const translations = {
     projectIncidenceDesc: "Sistema helpdesk full-stack per a gestió, seguiment i resolució d'incidències informàtiques en temps real.",
     projectProveedoresDesc: "Aplicació empresarial per a la gestió integral de proveïdors i comandes construïda amb Symfony 7 i arquitectura modular.",
     projectDungeonDesc: "Videojoc RPG de masmorres amb combat per torns, sistema d'inventari i arquitectura orientada a objectes (POO).",
+    projectShoppingDesc: "Aplicació Android col·laborativa per crear llistes de compra, organitzar productes per categories i sincronitzar canvis en temps real.",
+    projectFitnessDesc: "Aplicació mòbil per gestionar el perfil físic, registrar mesuraments i consultar objectius d'entrenament i IMC.",
+    projectBmiDesc: "Aplicació Android compacta per calcular l'índex de massa corporal amb controls adaptats a una interfície mòbil clara i accessible.",
+    filterProjectsAll: "Tots",
+    filterProjectsPhp: "PHP",
+    filterProjectsWeb: "Web",
+    filterProjectsJava: "Java",
+    filterProjectsKotlin: "Kotlin",
+    filterProjectsAndroid: "Android",
     projectCodeBtn: "Codi a GitHub",
 
     // Secció Experiència i Formació
     expTitle: "Experiència i Formació",
-    expRubiconDate: "2024 - 2025",
+    expRubiconDate: "2026/06",
     expRubiconRole: "Desenvolupament d'aplicacions i solucions empresarials",
     expRubicon1: "Desenvolupament i manteniment d'aplicacions de gestió utilitzant Velneo",
     expRubicon2: "Implementació de lògica de negoci, funcions i triggers al backend",
@@ -159,7 +176,6 @@ export const translations = {
     contactTitle: "Parlem-ne",
     contactSubtitle: "Tens una proposta laboral, projecte o vacant de formació dual? Escriu-me i en parlem.",
     contactEmail: "Enviar un correu",
-    copyright: "Tots els drets reservats."
   },
 
   en: {
@@ -210,6 +226,15 @@ export const translations = {
     projectIncidenceDesc: "Full-stack helpdesk platform for real-time tracking, prioritization, and resolution of technical incidents.",
     projectProveedoresDesc: "Enterprise supplier and order management application built with Symfony 7 and modular architecture.",
     projectDungeonDesc: "Turn-based dungeon crawler RPG featuring dynamic combat, inventory system, and clean OOP architecture.",
+    projectShoppingDesc: "Collaborative Android app for creating shopping lists, organizing products by category, and syncing changes in real time.",
+    projectFitnessDesc: "Mobile app for managing a fitness profile, recording measurements, and tracking training goals and BMI.",
+    projectBmiDesc: "Compact Android app for calculating body mass index with controls designed for a clear and accessible mobile interface.",
+    filterProjectsAll: "All",
+    filterProjectsPhp: "PHP",
+    filterProjectsWeb: "Web",
+    filterProjectsJava: "Java",
+    filterProjectsKotlin: "Kotlin",
+    filterProjectsAndroid: "Android",
     projectCodeBtn: "View on GitHub",
 
     // Experience Section
@@ -237,6 +262,5 @@ export const translations = {
     contactTitle: "Let's talk",
     contactSubtitle: "Do you have a job offer, project, or dual training opportunity? Feel free to reach out.",
     contactEmail: "Send an email",
-    copyright: "All rights reserved."
   }
 };

@@ -12,7 +12,7 @@ interface SkillGroup {
 const skillGroups: SkillGroup[] = [
   { 
     key: "lang", 
-    icon: "💻",
+    icon: "01",
     label: "Lenguajes", 
     labelKey: "group_lang", 
     filterKey: "filter_lang", 
@@ -20,7 +20,7 @@ const skillGroups: SkillGroup[] = [
   },
   { 
     key: "frameworks", 
-    icon: "⚡",
+    icon: "02",
     label: "Frameworks & Backend", 
     labelKey: "group_frameworks", 
     filterKey: "filter_frameworks", 
@@ -28,7 +28,7 @@ const skillGroups: SkillGroup[] = [
   },
   { 
     key: "db", 
-    icon: "🗄️",
+    icon: "03",
     label: "Bases de datos", 
     labelKey: "group_db", 
     filterKey: "filter_db", 
@@ -36,7 +36,7 @@ const skillGroups: SkillGroup[] = [
   },
   { 
     key: "sys", 
-    icon: "🌐",
+    icon: "04",
     label: "Sistemas y redes", 
     labelKey: "group_sys", 
     filterKey: "filter_sys", 
@@ -44,7 +44,7 @@ const skillGroups: SkillGroup[] = [
   },
   { 
     key: "tools", 
-    icon: "🛠️",
+    icon: "05",
     label: "Herramientas & Entorno", 
     labelKey: "group_tools", 
     filterKey: "filter_tools", 
@@ -58,11 +58,11 @@ const skillGroups: SkillGroup[] = [
 
     <!-- Pestañas de filtrado interactivo -->
     <div class="filter-tabs" role="tablist" aria-label="Filtros de tecnologías">
-      <button class="filter-btn active" data-filter="all" data-i18n="filterAll" role="tab" aria-selected="true">
+      <button class="skills-filter-btn active" data-filter="all" data-i18n="filterAll" role="tab" aria-selected="true">
         Todas
       </button>
       {skillGroups.map((g) => (
-        <button class="filter-btn" data-filter={g.key} data-i18n={g.filterKey} role="tab" aria-selected="false">
+        <button class="skills-filter-btn" data-filter={g.key} data-i18n={g.filterKey} role="tab" aria-selected="false">
           {g.label}
         </button>
       ))}
@@ -97,7 +97,7 @@ const skillGroups: SkillGroup[] = [
   // 2. Las tarjetas visibles se muestran con una transición de escala natural.
   // Esto genera una sensación de interactividad premium para quien evalúa el portfolio.
   // ==========================================================================
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.skills-filter-btn');
   const cards = document.querySelectorAll<HTMLElement>('.skill-card');
 
   filterBtns.forEach((btn) => {
@@ -147,7 +147,7 @@ const skillGroups: SkillGroup[] = [
     margin: 1.5rem 0 2.25rem;
   }
 
-  .filter-btn {
+  .skills-filter-btn {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -160,13 +160,13 @@ const skillGroups: SkillGroup[] = [
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   }
 
-  .filter-btn:hover {
+  .skills-filter-btn:hover {
     color: var(--text);
     border-color: var(--muted);
     transform: translateY(-1px);
   }
 
-  .filter-btn.active {
+  .skills-filter-btn.active {
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);

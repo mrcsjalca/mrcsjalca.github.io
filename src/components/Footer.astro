@@ -1,5 +1,4 @@
 ---
-const currentYear = new Date().getFullYear();
 ---
 <footer id="contacto" class="footer">
   <div class="container reveal">
@@ -51,12 +50,6 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <!-- Copyright formal y actualizado automáticamente -->
-    <div class="footer-bottom">
-      <p class="tech-stack-note">
-        Construido con <span class="accent-text">Astro</span> & TypeScript
-      </p>
-    </div>
   </div>
 </footer>
 
@@ -130,22 +123,6 @@ const currentYear = new Date().getFullYear();
     transform: translate(2px, -2px);
   }
 
-  .footer-bottom {
-    margin-top: 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 0 0.5rem;
-  }
-
-
-  .accent-text {
-    font-weight: 600;
-    color: var(--text);
-  }
-
   @media (max-width: 600px) {
     .footer-card {
       padding: 2rem 1.25rem;
@@ -156,10 +133,6 @@ const currentYear = new Date().getFullYear();
     .contact-btn {
       width: 100%;
       justify-content: center;
-    }
-    .footer-bottom {
-      flex-direction: column;
-      text-align: center;
     }
   }
 </style>

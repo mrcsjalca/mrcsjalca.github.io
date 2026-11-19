@@ -7,9 +7,10 @@ interface Props {
   imagen?: string;
   stack: string[];
   i18nDescKey?: string;
+  tipo?: string;
 }
 
-const { nombre, descripcion, enlace, imagen, stack, i18nDescKey } = Astro.props;
+const { nombre, descripcion, enlace, imagen, stack, i18nDescKey, tipo } = Astro.props;
 ---
 <!--
   REGLA DE SEGURIDAD CRÍTICA (target="_blank" y rel="noopener noreferrer"):
@@ -40,7 +41,8 @@ const { nombre, descripcion, enlace, imagen, stack, i18nDescKey } = Astro.props;
       
       <!-- Fondo decorativo / fallback estilizado con degradado -->
       <div class="visual-fallback" style={imagen ? "display: none;" : "display: flex;"}>
-        <span class="fallback-icon">📁</span>
+        <span class="fallback-icon" aria-hidden="true"></span>
+        {tipo ? <span class="fallback-type">{tipo}</span> : null}
         <span class="fallback-name">{nombre}</span>
       </div>
 
@@ -138,7 +140,33 @@ const { nombre, descripcion, enlace, imagen, stack, i18nDescKey } = Astro.props;
   }
 
   .fallback-icon {
-    font-size: 2rem;
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    position: relative;
+  }
+
+  .fallback-icon::after {
+    content: '';
+    position: absolute;
+    width: 0.65rem;
+    height: 0.65rem;
+    inset: 0;
+    margin: auto;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+  }
+
+  .fallback-type {
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .fallback-name {

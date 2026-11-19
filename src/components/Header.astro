@@ -26,7 +26,7 @@
       </div>
 
       <button id="theme-toggle" class="theme-btn" aria-label="Alternar modo claro / oscuro" title="Cambiar tema">
-        <span class="theme-icon" id="theme-icon">🌙</span>
+        <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
       </button>
     </div>
   </div>
@@ -42,7 +42,7 @@
   // 2. Sincronización del Tema (Dark/Light):
   //    Comprobamos si document.documentElement.dataset.theme ya fue establecido
   //    por el script inline del <head> (prevención FOUC). Sincronizamos el icono
-  //    (☀️ para tema oscuro, 🌙 para tema claro) y manejamos el clic.
+    //    y manejamos el clic.
   // ==========================================================================
   import { translations } from '../data/i18n.js';
 
@@ -52,8 +52,7 @@
 
   function updateThemeUI(theme) {
     if (themeIcon) {
-      // Si el tema actual es oscuro, mostramos el sol para cambiar a claro, y viceversa
-      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeIcon.classList.toggle('dark', theme === 'dark');
     }
   }
 
@@ -265,6 +264,21 @@
   .theme-btn.rotating {
     transform: rotate(360deg) scale(1.1);
     transition: transform 0.4s ease;
+  }
+
+  .theme-icon {
+    position: relative;
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transition: transform 0.2s ease, border-radius 0.2s ease;
+  }
+
+  .theme-icon.dark {
+    border-radius: 50% 0 50% 50%;
+    transform: rotate(-35deg);
   }
 
   /* Adaptación responsive para dispositivos móviles */

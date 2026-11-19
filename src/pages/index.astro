@@ -10,38 +10,72 @@ import Experience from "../components/Experience.astro";
 import Footer from "../components/Footer.astro";
 import Formation from "../components/Formation.astro";
 
-// Listado de proyectos reales con sus stacks técnicos verificados en GitHub
+// Proyectos reales del perfil de GitHub, seleccionados por variedad técnica y relevancia.
 const proyectos = [
   {
     nombre: "Gestión de Proveedores",
-    enlaceImagen: "1d887d573724f70888e7247851dd8dc4.jpg",
     descripcion: "Aplicación empresarial para la gestión integral de proveedores y pedidos construida con Symfony 7 y arquitectura modular.",
     i18nDescKey: "projectProveedoresDesc",
+    tipo: "Web · PHP",
     stack: ["Symfony 7", "PHP", "MySQL", "Twig"],
     categorias: ["php", "web"],
     enlace: "https://github.com/mrcsjalca/Gestion_proveedores",
   },
   {
     nombre: "Lowcost",
-    enlaceImagen: "1d887d573724f70888e7247851dd8dc4.jpg",
     descripcion: "Tienda online completa con pasarela de compra, carrito dinámico, gestión de roles de usuario y control de stock.",
     i18nDescKey: "projectLowcostDesc",
+    tipo: "E-commerce · PHP",
     stack: ["Laravel", "PHP", "MySQL", "Bootstrap"],
     categorias: ["php", "web"],
     enlace: "https://github.com/mrcsjalca/Lowcost",
   },
   {
     nombre: "Dungeon Quest",
-    enlaceImagen: "1d887d573724f70888e7247851dd8dc4.jpg",
     descripcion: "Videojuego RPG de mazmorras con combate por turnos, sistema de inventario y arquitectura orientada a objetos (POO).",
     i18nDescKey: "projectDungeonDesc",
+    tipo: "Videojuego · Java",
     stack: ["Java", "POO", "Git"],
     categorias: ["java"],
     enlace: "https://github.com/TheIza/DungeonQuest-Proyecto-AEA2",
+  },
+  {
+    nombre: "Cesta de Compra",
+    descripcion: "Aplicación Android colaborativa para crear listas de compra, organizar productos por categorías y sincronizar cambios en tiempo real.",
+    i18nDescKey: "projectShoppingDesc",
+    tipo: "Android · Kotlin",
+    stack: ["Kotlin", "Jetpack Compose", "Firebase", "Firestore"],
+    categorias: ["kotlin", "android"],
+    enlace: "https://github.com/mrcsjalca/Lista-Compra",
+  },
+  {
+    nombre: "Fitness App",
+    descripcion: "Aplicación móvil para gestionar el perfil físico, registrar mediciones y consultar objetivos de entrenamiento e IMC.",
+    i18nDescKey: "projectFitnessDesc",
+    tipo: "Android · Kotlin",
+    stack: ["Kotlin", "Jetpack Compose", "Material 3", "Gradle"],
+    categorias: ["kotlin", "android"],
+    enlace: "https://github.com/mrcsjalca/Fitness-App",
+  },
+  {
+    nombre: "Calculadora IMC",
+    descripcion: "Aplicación Android compacta para calcular el índice de masa corporal con controles adaptados a una interfaz móvil clara y accesible.",
+    i18nDescKey: "projectBmiDesc",
+    tipo: "Android · Kotlin",
+    stack: ["Kotlin", "Jetpack Compose", "Material 3"],
+    categorias: ["kotlin", "android"],
+    enlace: "https://github.com/mrcsjalca/CalculadoraIMC",
   }
 ];
 
-const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))];
+const filtrosProyectos = [
+  { key: "todos", labelKey: "filterProjectsAll" },
+  { key: "php", labelKey: "filterProjectsPhp" },
+  { key: "web", labelKey: "filterProjectsWeb" },
+  { key: "java", labelKey: "filterProjectsJava" },
+  { key: "kotlin", labelKey: "filterProjectsKotlin" },
+  { key: "android", labelKey: "filterProjectsAndroid" },
+];
 
 ---
 <Layout 
@@ -60,14 +94,15 @@ const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))]
       <div class="container reveal">
           <h2 class="section-heading" data-i18n="projectsTitle">Proyectos Destacados</h2>
           <div class="filters" role="group" aria-label="Filtrar proyectos">
-            {categorias.map((c) => (
+            {filtrosProyectos.map((filtro) => (
               <button
                 type="button"
-                class={`filter-btn ${c === "todos" ? "active" : ""}`}
-                data-filter={c}
-                aria-pressed={c === "todos"}
+                class={`project-filter-btn ${filtro.key === "todos" ? "active" : ""}`}
+                data-filter={filtro.key}
+                data-i18n={filtro.labelKey}
+                aria-pressed={filtro.key === "todos"}
               >
-                {c}
+                {filtro.key === "todos" ? "Todos" : filtro.key.toUpperCase()}
               </button>
             ))}
           </div>
@@ -80,7 +115,7 @@ const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))]
                   descripcion={p.descripcion}
                   i18nDescKey={p.i18nDescKey}
                   enlace={p.enlace}
-                  imagen={p.enlaceImagen}
+                  tipo={p.tipo}
                   stack={p.stack}
                 />
               </div>
@@ -98,7 +133,7 @@ const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))]
 </Layout>
 
   <script>
-    const botones = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const botones = document.querySelectorAll<HTMLButtonElement>(".project-filter-btn");
     const items = document.querySelectorAll<HTMLElement>(".project-item");
 
     function aplicarFiltro(filtro: string) {
@@ -149,7 +184,7 @@ const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))]
     margin-top: 1rem;
   }
 
-  .filter-btn {
+  .project-filter-btn {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -163,13 +198,13 @@ const categorias = ["todos", ...new Set(proyectos.flatMap((p) => p.categorias))]
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   }
 
-  .filter-btn:hover {
+  .project-filter-btn:hover {
     color: var(--text);
     border-color: var(--text-muted);
     transform: translateY(-1px);
   }
 
-  .filter-btn.active {
+  .project-filter-btn.active {
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);
