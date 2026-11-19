@@ -14,6 +14,7 @@ import Formation from "../components/Formation.astro";
 const proyectos = [
   {
     nombre: "Gestión de Proveedores",
+    imagen: "https://cdn.simpleicons.org/php",
     descripcion: "Aplicación empresarial para la gestión integral de proveedores y pedidos construida con Symfony 7 y arquitectura modular.",
     i18nDescKey: "projectProveedoresDesc",
     tipo: "Web · PHP",
@@ -23,6 +24,7 @@ const proyectos = [
   },
   {
     nombre: "Lowcost",
+    imagen: "https://cdn.simpleicons.org/php",
     descripcion: "Tienda online completa con pasarela de compra, carrito dinámico, gestión de roles de usuario y control de stock.",
     i18nDescKey: "projectLowcostDesc",
     tipo: "E-commerce · PHP",
@@ -32,6 +34,7 @@ const proyectos = [
   },
   {
     nombre: "Dungeon Quest",
+    imagen: "https://cdn.simpleicons.org/openjdk/ED8B00",
     descripcion: "Videojuego RPG de mazmorras con combate por turnos, sistema de inventario y arquitectura orientada a objetos (POO).",
     i18nDescKey: "projectDungeonDesc",
     tipo: "Videojuego · Java",
@@ -41,6 +44,7 @@ const proyectos = [
   },
   {
     nombre: "Cesta de Compra",
+    imagen: "https://cdn.simpleicons.org/kotlin",
     descripcion: "Aplicación Android colaborativa para crear listas de compra, organizar productos por categorías y sincronizar cambios en tiempo real.",
     i18nDescKey: "projectShoppingDesc",
     tipo: "Android · Kotlin",
@@ -50,6 +54,7 @@ const proyectos = [
   },
   {
     nombre: "Fitness App",
+    imagen: "https://cdn.simpleicons.org/kotlin",
     descripcion: "Aplicación móvil para gestionar el perfil físico, registrar mediciones y consultar objetivos de entrenamiento e IMC.",
     i18nDescKey: "projectFitnessDesc",
     tipo: "Android · Kotlin",
@@ -59,6 +64,7 @@ const proyectos = [
   },
   {
     nombre: "Calculadora IMC",
+    imagen: "https://cdn.simpleicons.org/kotlin",
     descripcion: "Aplicación Android compacta para calcular el índice de masa corporal con controles adaptados a una interfaz móvil clara y accesible.",
     i18nDescKey: "projectBmiDesc",
     tipo: "Android · Kotlin",
@@ -115,6 +121,7 @@ const filtrosProyectos = [
                   descripcion={p.descripcion}
                   i18nDescKey={p.i18nDescKey}
                   enlace={p.enlace}
+                  imagen={p.imagen}
                   tipo={p.tipo}
                   stack={p.stack}
                 />

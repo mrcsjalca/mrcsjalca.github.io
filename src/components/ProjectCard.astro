@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { nombre, descripcion, enlace, imagen, stack, i18nDescKey, tipo } = Astro.props;
+const imageSrc = imagen?.startsWith("http") ? imagen : imagen ? `/images/${imagen}` : undefined;
+const isRemoteImage = imageSrc?.startsWith("http");
 ---
 <!--
   REGLA DE SEGURIDAD CRÍTICA (target="_blank" y rel="noopener noreferrer"):
@@ -30,17 +32,18 @@ const { nombre, descripcion, enlace, imagen, stack, i18nDescKey, tipo } = Astro.
   >
     <!-- Cabecera visual del proyecto -->
     <div class="card-visual">
-      {imagen ? (
+      {imageSrc ? (
         <img 
-          src={`/images/${imagen}`} 
-          alt={`Captura del proyecto ${nombre}`} 
+          src={imageSrc}
+          class={isRemoteImage ? "remote-logo" : undefined}
+          alt={`Imagen representativa del proyecto ${nombre}`} 
           loading="lazy"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
       ) : null}
       
       <!-- Fondo decorativo / fallback estilizado con degradado -->
-      <div class="visual-fallback" style={imagen ? "display: none;" : "display: flex;"}>
+      <div class="visual-fallback" style={imageSrc ? "display: none;" : "display: flex;"}>
         <span class="fallback-icon" aria-hidden="true"></span>
         {tipo ? <span class="fallback-type">{tipo}</span> : null}
         <span class="fallback-name">{nombre}</span>
@@ -122,6 +125,12 @@ const { nombre, descripcion, enlace, imagen, stack, i18nDescKey, tipo } = Astro.
     object-position: center;
     display: block;
     transition: transform 0.4s ease;
+  }
+
+  .card-visual img.remote-logo {
+    object-fit: contain;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, var(--card-bg), var(--bg));
   }
 
   .card:hover .card-visual img {
